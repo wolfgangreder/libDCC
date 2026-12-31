@@ -1,0 +1,5 @@
+# Access to Tektronix instruments for the user logged in at this PC. Install:
+#   sudo cp hwtest/auto/70-tektronix.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload
+# then plug the instruments in again.
+SUBSYSTEM=="usbmisc", KERNEL=="usbtmc*", ATTRS{idVendor}=="0699", TAG+="uaccess"

@@ -50,6 +50,8 @@ python3 scripts/bench.py
 
 **Tests.** `test/CMakeLists.txt` compiles the three test files with different macro sets into ten programs, so tests need `#if` for features a profile lacks. `sim.c` generates track signals and records UART bytes and ACK pulses.
 
+**Hardware tests.** `hwtest/` holds two ATmega8535 programs (vehicle, accessory) with diagnosis pins and a trace bus for an MSO2014, built by the preset `atmega8535` with their own RailCom libraries. `hwtest/auto/run.py` plays test cases (`cases/*.toml`) with an AFG3021B and MSO2014 and writes protocols; `--simulate` runs the real firmware in the core model `scripts/avrcore.py`, `selftest.py` checks the script. Event numbers in `diag.h` and `capture.py` must agree. `scripts/make-release.py` needs PASS protocols from real hardware. `diag.c` reads private members of `dcc_t` (`read`, `write`, `bit`). The vehicle program nearly fills the 8 KB flash.
+
 ## Rules of this project
 
 - The library stores no CVs; reads and writes go to hooks. The exception is the manufacturer ID (CV 8, 107, 108), answered from the configuration.

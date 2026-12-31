@@ -56,7 +56,20 @@ dkms.conf
 
 # Local planning documents
 /plan/
+
+# Build results, test protocols of single runs, release packages.
+# Protocols for a release are in hwtest/protocols/ and belong into git.
 /build/
+/cmake-build-*/
 
 # Downloaded documents
 /doc/pdf/
+
+# Python
+__pycache__/
+.venv/
+
+# Editors and tools
+.vscode/
+.idea/
+.cache/

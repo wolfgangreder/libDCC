@@ -1,0 +1,52 @@
+# Smoke tests: CV read on the programming track (RCN-216) with ideal timing.
+# How to write test cases: ../README.md
+
+[defaults]
+timing = { one = 58, zero = 100, preamble = 22 }    # half-bits in us, sync bits
+
+[[case]]
+id = "signal"
+title = "Idle packets are received"
+[[case.step]]
+send = [{ idle = {}, repeat = 30 }]
+expect = { service = false, ack = false, cv_read = [] }
+
+[[case]]
+id = "cv_read_ok"
+title = "Verify CV 1 with the right value"
+[[case.step]]
+send = [{ reset = {}, repeat = 5 }, { verify = { cv = 1, value = "@cv1" }, repeat = 5 }, { reset = {}, repeat = 7 }, { idle = {}, repeat = 2 }]
+expect = { service = true, ack = true, cv_read = [{ cv = 1, value = "@cv1", exists = true }] }
+
+[[case]]
+id = "cv_read_wrong"
+title = "Verify CV 1 with a wrong value"
+[[case.step]]
+send = [{ reset = {}, repeat = 5 }, { verify = { cv = 1, value = "~cv1" }, repeat = 5 }, { reset = {}, repeat = 7 }, { idle = {}, repeat = 2 }]
+expect = { service = true, ack = false, cv_read = [{ cv = 1, value = "@cv1", exists = true }] }
+
+[[case]]
+id = "cv_read_id"
+title = "Verify CV 8 (manufacturer), answered by the library itself"
+[[case.step]]
+send = [{ reset = {}, repeat = 5 }, { verify = { cv = 8, value = "@cv8" }, repeat = 5 }, { reset = {}, repeat = 7 }, { idle = {}, repeat = 2 }]
+expect = { service = true, ack = true, cv_read = [] }
+
+[[case]]
+id = "cv_read_bits"
+title = "Read CV 1 like a control station: 8 bit checks, then the byte"
+read_cv = 1                 # makes the 9 steps; expects the value of [cv]
+
+[[case]]
+id = "cv_read_missing"
+title = "CV 100 does not exist"
+[[case.step]]
+send = [{ reset = {}, repeat = 5 }, { verify = { cv = 100, value = 0 }, repeat = 5 }, { reset = {}, repeat = 7 }, { idle = {}, repeat = 2 }]
+expect = { service = true, ack = false, cv_read = [{ cv = 100, exists = false }] }
+
+[[case]]
+id = "cv_read_single"
+title = "A command that is sent only once is ignored"
+[[case.step]]
+send = [{ reset = {}, repeat = 5 }, { verify = { cv = 1, value = "@cv1" }, repeat = 1 }, { reset = {}, repeat = 7 }, { idle = {}, repeat = 2 }]
+expect = { service = true, ack = false, cv_read = [] }

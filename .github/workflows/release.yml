@@ -1,0 +1,36 @@
+name: release
+
+# A tag v<version> builds the package and attaches it to a draft release.
+# The test protocols must be committed before, see hwtest/README.md
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    container: wolfgangreder/at.or.reder.avr-toolchain:latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: scripts/build-all.sh
+      - run: python3 scripts/bench.py
+      - run: python3 scripts/make-release.py --tag "$GITHUB_REF_NAME"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: build/libDCC-*.zip
+          if-no-files-found: error
+
+  draft:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+      - run: gh release create "$GITHUB_REF_NAME" libDCC-*.zip --draft --verify-tag --title "libDCC $GITHUB_REF_NAME" --notes "See CHANGELOG.md in the package."
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

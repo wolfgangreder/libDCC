@@ -111,6 +111,8 @@ cmake --preset host && cmake --build --preset host && ctest --preset host   # PC
 scripts/bench.py                                               # interrupt run times
 ```
 
+[hwtest](hwtest/README.md) contains two test programs for an ATmega8535 with an oscilloscope; the preset `atmega8535` builds them.
+
 The clock is compiled into the library. For another clock add `-DAVR_F_CPU=20000000` to the first command.
 
 | Option (`-D...=ON`) | Effect |

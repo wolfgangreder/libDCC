@@ -1,0 +1,22 @@
+# Test setup: wiring as in ../README.md
+
+[instruments]
+afg = "auto"            # or a fixed path, e.g. "/dev/usbtmc0"
+mso = "auto"
+low = 0.0               # V, at the open output of the generator
+high = 5.0
+threshold = 2.5         # V, for all scope channels
+
+[dut]
+program = "vehicle"     # vehicle or accessory; also: run.py --program
+input = "PD6 (ICP1)"    # only for the protocol: PD2 (INT0) with jumper PD3
+
+# CVs as they must be in the chip (defaults of the program); "@cv1" in a test
+# case is this value, "~cv1" a wrong one
+[cv.vehicle]
+1 = 3
+8 = 13
+
+[cv.accessory]
+1 = 1
+8 = 13
