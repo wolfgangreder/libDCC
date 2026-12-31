@@ -25,14 +25,15 @@ The fuses select a 16 MHz crystal with full swing (CKOPT), brown-out reset at 4.
 
 | Pin | Use |
 |---|---|
-| PD6 (ICP1) and PD2 (INT0) | DCC signal, 0/5 V; connect both pins together |
+| PD6 (ICP1) | DCC signal, 0/5 V |
+| PD2 (INT0) | only for the test of the INT0 input: the same DCC signal; otherwise open |
 | PD1 | RailCom data (TXD), idle high |
 | PD4 | ACK pulse, high active |
 | PD5 | LED: on = running; blinks n times = error n of `dcc_init()` |
 | PD7 | vehicle: speed as PWM, 977 Hz |
 | PB0–PB7 | outputs, see below; LEDs with 1 kΩ or more, because PB5–PB7 are also the programming pins |
 | PD0 to GND at reset | all CVs back to default |
-| PD3 to GND at reset | DCC input is PD2 instead of PD6 |
+| PD3 to GND at reset | DCC input is PD2 instead of PD6; otherwise open |
 
 - Never connect the track directly. Use for example a fast optocoupler (6N137) with 1 kΩ from output to 5 V. It also isolates the scope's ground from the track.
 - The programming track sees the ACK only if PD4 switches a load of at least 60 mA across the rectified track voltage, through a transistor.
@@ -98,7 +99,7 @@ Common to both programs:
 | 4 | Interrupt times | CAP, pulse width | 13–26 µs, always less than a half-bit (58 µs). PKT rises 20–29 µs after the last edge of the packet |
 | 5 | RailCom gap | PKT rising, 50 µs/div | see the next table |
 | 6 | Run for some minutes | ERR rising | rare at most; the `102` events show the count. Free stack stays about 200 |
-| 7 | Connect PD3 to GND, reset, repeat 3–5 | | the same; CAP up to 28 µs. An ERR during an ACK pulse is normal here: the timer interrupt delays the measurement on INT0 |
+| 7 | INT0 input: connect PD2 to the DCC signal and PD3 to GND, reset, repeat 3–5 | | the same; CAP up to 28 µs. An ERR during an ACK pulse is normal here: the timer interrupt delays the measurement on INT0 |
 
 RailCom bytes on PD1 (250 kbaud, 40 µs per byte), after the last edge of the packet end bit:
 
@@ -148,7 +149,7 @@ PROC is normally 40–150 µs long. After writing a CV it can reach about 9 ms, 
 
 ### Setup
 
-- Wiring and scope channels as above. The generator output goes through 1 kΩ to PD6 and PD2, without optocoupler. The resistor protects the chip if the generator is on while the 5 V is off.
+- Wiring and scope channels as above. The generator output goes through 1 kΩ to PD6, without optocoupler. To test the INT0 input, connect PD2 too, set the jumper PD3 and change `input` in `auto/bench.toml`. The resistor protects the chip if the generator is on while the 5 V is off.
 - Connect both instruments with USB cables to the type B socket on their **rear** (the front socket of the generator is for memory sticks).
 - Once: install the access rule [auto/70-tektronix.rules](auto/70-tektronix.rules); the commands are in the file.
 - Python 3.11 or newer with numpy.
