@@ -1,0 +1,21 @@
+# The same sources as for the AVR, with simulated hardware (src/hal_host.h).
+function(dcc_test name source)
+  add_executable(${name} ${source} sim.c ${DCC_SOURCES})
+  target_include_directories(${name} PRIVATE ../include ../src .)
+  target_compile_definitions(${name} PRIVATE ${ARGN} TEST_VERSION="${PROJECT_VERSION}")
+  target_compile_options(${name} PRIVATE -Wall -Wextra -g -fsanitize=address,undefined
+                         -fno-sanitize-recover=undefined)
+  target_link_options(${name} PRIVATE -fsanitize=address,undefined)
+  add_test(NAME ${name} COMMAND ${name})
+endfunction()
+
+dcc_test(vehicle          test_vehicle.c   DCC_LIB_VEHICLE DCC_ENABLE_UPDATE)
+dcc_test(vehicle_zcd      test_vehicle.c   DCC_LIB_VEHICLE DCC_ZCD)
+dcc_test(vehicle_minimal  test_vehicle.c   DCC_LIB_VEHICLE DCC_MINIMAL)
+dcc_test(vehicle_minimal_railcom test_vehicle.c DCC_LIB_VEHICLE DCC_MINIMAL DCC_MINIMAL_RAILCOM)
+dcc_test(accessory        test_accessory.c DCC_LIB_ACCESSORY)
+dcc_test(accessory_minimal test_accessory.c DCC_LIB_ACCESSORY DCC_MINIMAL)
+dcc_test(boot             test_boot.c      DCC_LIB_VEHICLE DCC_BOOT)
+dcc_test(boot_cv          test_boot.c      DCC_LIB_VEHICLE DCC_BOOT DCC_BOOT_CV)
+dcc_test(boot_full        test_boot.c      DCC_LIB_VEHICLE DCC_BOOT DCC_BOOT_CV DCC_BOOT_ACK DCC_BOOT_RAILCOM)
+dcc_test(boot_railcom     test_boot.c      DCC_LIB_VEHICLE DCC_BOOT DCC_BOOT_RAILCOM)

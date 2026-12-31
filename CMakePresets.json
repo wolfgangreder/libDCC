@@ -1,0 +1,237 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "host",
+      "displayName": "PC tests",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/host"
+    },
+    {
+      "name": "avr",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "toolchainFile": "${sourceDir}/cmake/avr-toolchain.cmake"
+    },
+    {
+      "name": "atmega8515",
+      "inherits": "avr",
+      "cacheVariables": {
+        "AVR_MCU": "atmega8515",
+        "AVR_F_CPU": "16000000"
+      }
+    },
+    {
+      "name": "atmega8535",
+      "inherits": "avr",
+      "cacheVariables": {
+        "AVR_MCU": "atmega8535",
+        "AVR_F_CPU": "16000000"
+      }
+    },
+    {
+      "name": "atmega328pb",
+      "inherits": "avr",
+      "cacheVariables": {
+        "AVR_MCU": "atmega328pb",
+        "AVR_F_CPU": "16000000"
+      }
+    },
+    {
+      "name": "atmega1284p",
+      "inherits": "avr",
+      "cacheVariables": {
+        "AVR_MCU": "atmega1284p",
+        "AVR_F_CPU": "16000000"
+      }
+    },
+    {
+      "name": "atmega4809",
+      "inherits": "avr",
+      "cacheVariables": {
+        "AVR_MCU": "atmega4809",
+        "AVR_F_CPU": "16000000"
+      }
+    },
+    {
+      "name": "avr16dd14",
+      "inherits": "avr",
+      "cacheVariables": {
+        "AVR_MCU": "avr16dd14",
+        "AVR_F_CPU": "24000000"
+      }
+    },
+    {
+      "name": "avr16dd20",
+      "inherits": "avr",
+      "cacheVariables": {
+        "AVR_MCU": "avr16dd20",
+        "AVR_F_CPU": "24000000"
+      }
+    },
+    {
+      "name": "avr16dd28",
+      "inherits": "avr",
+      "cacheVariables": {
+        "AVR_MCU": "avr16dd28",
+        "AVR_F_CPU": "24000000"
+      }
+    },
+    {
+      "name": "avr16dd32",
+      "inherits": "avr",
+      "cacheVariables": {
+        "AVR_MCU": "avr16dd32",
+        "AVR_F_CPU": "24000000"
+      }
+    },
+    {
+      "name": "avr32dd14",
+      "inherits": "avr",
+      "cacheVariables": {
+        "AVR_MCU": "avr32dd14",
+        "AVR_F_CPU": "24000000"
+      }
+    },
+    {
+      "name": "avr32dd20",
+      "inherits": "avr",
+      "cacheVariables": {
+        "AVR_MCU": "avr32dd20",
+        "AVR_F_CPU": "24000000"
+      }
+    },
+    {
+      "name": "avr32dd28",
+      "inherits": "avr",
+      "cacheVariables": {
+        "AVR_MCU": "avr32dd28",
+        "AVR_F_CPU": "24000000"
+      }
+    },
+    {
+      "name": "avr32dd32",
+      "inherits": "avr",
+      "cacheVariables": {
+        "AVR_MCU": "avr32dd32",
+        "AVR_F_CPU": "24000000"
+      }
+    },
+    {
+      "name": "avr64dd14",
+      "inherits": "avr",
+      "cacheVariables": {
+        "AVR_MCU": "avr64dd14",
+        "AVR_F_CPU": "24000000"
+      }
+    },
+    {
+      "name": "avr64dd20",
+      "inherits": "avr",
+      "cacheVariables": {
+        "AVR_MCU": "avr64dd20",
+        "AVR_F_CPU": "24000000"
+      }
+    },
+    {
+      "name": "avr64dd28",
+      "inherits": "avr",
+      "cacheVariables": {
+        "AVR_MCU": "avr64dd28",
+        "AVR_F_CPU": "24000000"
+      }
+    },
+    {
+      "name": "avr64dd32",
+      "inherits": "avr",
+      "cacheVariables": {
+        "AVR_MCU": "avr64dd32",
+        "AVR_F_CPU": "24000000"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "host",
+      "configurePreset": "host"
+    },
+    {
+      "name": "atmega8515",
+      "configurePreset": "atmega8515"
+    },
+    {
+      "name": "atmega8535",
+      "configurePreset": "atmega8535"
+    },
+    {
+      "name": "atmega328pb",
+      "configurePreset": "atmega328pb"
+    },
+    {
+      "name": "atmega1284p",
+      "configurePreset": "atmega1284p"
+    },
+    {
+      "name": "atmega4809",
+      "configurePreset": "atmega4809"
+    },
+    {
+      "name": "avr16dd14",
+      "configurePreset": "avr16dd14"
+    },
+    {
+      "name": "avr16dd20",
+      "configurePreset": "avr16dd20"
+    },
+    {
+      "name": "avr16dd28",
+      "configurePreset": "avr16dd28"
+    },
+    {
+      "name": "avr16dd32",
+      "configurePreset": "avr16dd32"
+    },
+    {
+      "name": "avr32dd14",
+      "configurePreset": "avr32dd14"
+    },
+    {
+      "name": "avr32dd20",
+      "configurePreset": "avr32dd20"
+    },
+    {
+      "name": "avr32dd28",
+      "configurePreset": "avr32dd28"
+    },
+    {
+      "name": "avr32dd32",
+      "configurePreset": "avr32dd32"
+    },
+    {
+      "name": "avr64dd14",
+      "configurePreset": "avr64dd14"
+    },
+    {
+      "name": "avr64dd20",
+      "configurePreset": "avr64dd20"
+    },
+    {
+      "name": "avr64dd28",
+      "configurePreset": "avr64dd28"
+    },
+    {
+      "name": "avr64dd32",
+      "configurePreset": "avr64dd32"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "host",
+      "configurePreset": "host",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+name: build
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - run: cmake --preset host
+      - run: cmake --build --preset host
+      - run: ctest --preset host
+
+  # Microchip offers no fixed download address for the toolchain. Put the
+  # address of your copy of the Linux .tar.gz into the repository variable
+  # AVR_TOOLCHAIN_URL; without it this job is skipped.
+  avr:
+    if: vars.AVR_TOOLCHAIN_URL != ''
+    runs-on: ubuntu-latest
+    env:
+      AVR_TOOLCHAIN: ${{ github.workspace }}/toolchain
+      AVR_PACKS: ${{ github.workspace }}/packs
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - name: Toolchain
+        run: |
+          mkdir toolchain
+          curl -fsSL "${{ vars.AVR_TOOLCHAIN_URL }}" | tar -xz -C toolchain --strip-components=1
+      - name: Device packs
+        run: |
+          mkdir -p packs/AVR-Dx_DFP packs/ATmega_DFP
+          curl -fsSLo dx.zip https://packs.download.microchip.com/Microchip.AVR-Dx_DFP.2.6.303.atpack
+          curl -fsSLo mega.zip https://packs.download.microchip.com/Microchip.ATmega_DFP.3.5.296.atpack
+          unzip -q dx.zip -d packs/AVR-Dx_DFP/2.6.303
+          unzip -q mega.zip -d packs/ATmega_DFP/3.5.296
+      - name: All devices, size limits
+        run: scripts/build-all.sh
+      - name: Interrupt run times
+        run: python3 scripts/bench.py
