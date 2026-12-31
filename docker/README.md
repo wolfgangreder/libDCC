@@ -30,9 +30,11 @@ The tag is the version of the AVR toolchain in the image (`TOOLCHAIN` in the Doc
 ```sh
 docker build -t wolfgangreder/at.or.reder.avr-toolchain:<tag> docker
 docker push wolfgangreder/at.or.reder.avr-toolchain:<tag>
+docker tag wolfgangreder/at.or.reder.avr-toolchain:<tag> wolfgangreder/at.or.reder.avr-toolchain:latest
+docker push wolfgangreder/at.or.reder.avr-toolchain:latest
 ```
 
-Use a new tag for every change, for example `4.0.0.52-1`, and enter it in the workflow.
+Use a new tag for every change, for example `4.0.0.52-1`. `latest` is the newest image; the workflow uses it, so test a new image with `build-all.sh` before you push `latest`.
 
 ## Licences
 

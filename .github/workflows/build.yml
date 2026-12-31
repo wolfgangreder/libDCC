@@ -6,7 +6,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: sudo apt-get update && sudo apt-get install -y ninja-build
       - run: cmake --preset host
       - run: cmake --build --preset host
@@ -15,9 +15,9 @@ jobs:
   # Toolchain and device packs are in the image, see docker/README.md
   avr:
     runs-on: ubuntu-latest
-    container: wolfgangreder/at.or.reder.avr-toolchain:4.0.0.52
+    container: wolfgangreder/at.or.reder.avr-toolchain:latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: All devices, size limits
         run: scripts/build-all.sh
       - name: Interrupt run times
