@@ -102,6 +102,8 @@ Size of the library in bytes inside the examples, with AVR-GCC 15.1.0 and `-Os`.
 
 Needs CMake 3.21 or newer, Ninja, Python 3, Microchip's AVR-GCC and the device packs ATmega_DFP and AVR-Dx_DFP. Default folders are `/opt/microchip/avr8-gnu-toolchain` and `~/.mchp_packs/Microchip`; the environment variables `AVR_TOOLCHAIN` and `AVR_PACKS` change them.
 
+Without a local toolchain, use the [Docker image](docker/README.md); the GitHub workflow does the same.
+
 ```sh
 cmake --preset avr64dd32 && cmake --build --preset avr64dd32   # one device
 scripts/build-all.sh                                           # all devices, checks sizes

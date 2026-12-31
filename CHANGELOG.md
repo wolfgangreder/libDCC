@@ -10,3 +10,4 @@ First version, beta. Tested on the PC, not yet on hardware.
 - Service mode, programming on the main, RailCom channels 1 and 2
 - Examples with ZIMO CV numbers: vehicle like MS/MN, accessory like MX820
 - Version constants in `dcc.h`
+- Docker image with toolchain and device packs, used by the GitHub workflow

@@ -25,6 +25,7 @@ python3 scripts/bench.py
 
 - There is no way to select a single test function inside a test program. There is no linter; warnings count as errors in `build-all.sh`.
 - The toolchain is Microchip AVR-GCC in `/opt/microchip/avr8-gnu-toolchain`, device packs in `~/.mchp_packs/Microchip`; override with the environment variables `AVR_TOOLCHAIN` and `AVR_PACKS`.
+- CI builds in the Docker image from `docker/Dockerfile` (same toolchain and packs, published on Docker Hub). A changed image needs a new tag, also in `.github/workflows/build.yml`.
 - `CMakePresets.json` is generated: edit and run `scripts/make-presets.py`.
 - `doc/download.sh` fetches the standards (RCN, German), ZIMO manuals and data sheets into `doc/pdf/`.
 - After changes in `src/`, run the PC tests, `build-all.sh` and `bench.py`.
